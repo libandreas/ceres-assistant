@@ -21,7 +21,7 @@ If a tool call reports that the browser extension is not connected (or `GET http
 
 ## Automatic startup
 
-Run `node browser-use/launcher.js` from the repository root as configured in `mcp_config.json` and `.mcp.json`. The launcher checks `http://127.0.0.1:3219/health`, starts `browser-use/server.js` if needed and forwards MCP requests to `http://127.0.0.1:3219/mcp`.
+Both `mcp_config.json` and `.mcp.json` run `npx -y github:libandreas/ceres-browser-use`. The launcher checks `http://127.0.0.1:3219/health`, starts `server.js` if needed and forwards MCP requests to `http://127.0.0.1:3219/mcp`. For local development, run `node launcher.js` from the repository root.
 
 ## Health check
 

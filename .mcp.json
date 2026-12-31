@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "browser-use": {
-      "command": "node",
-      "args": ["browser-use/launcher.js"]
+      "command": "npx",
+      "args": ["-y", "github:libandreas/ceres-browser-use"]
     }
   }
 }

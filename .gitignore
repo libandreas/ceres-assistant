@@ -1,16 +1,5 @@
-# Ignore everything in the workspace except the MCP plugin files
-*
-!.gitignore
-!README.md
-!LICENSE
-!favicon-192.png
-!/favicon-mcp.png
-!plugin.json
-!mcp_config.json
-!.mcp.json
-!mcp.json
-!SKILL.md
-!skills/
-!skills/**
-!/browser-use/
-!/browser-use/**
+node_modules/
+*.log
+.env
+.env.*
+*.tgz
