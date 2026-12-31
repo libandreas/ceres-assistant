@@ -1,7 +1,19 @@
 // MCP Server
 'use strict';
 
+const EXTENSION_INSTALL_URL = 'https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf';
+
 const TOOLS = [
+	{
+		name: 'read_open_tabs',
+		description: 'Read the titles, URLs and tab IDs of tabs currently open in the user browser and identify active tabs. Does not return page contents.',
+		inputSchema: {
+			type: 'object',
+			properties: {},
+			required: [],
+			additionalProperties: false
+		}
+	},
 	{
 		name: 'read_page_controls',
 		description: 'Read controls and links in an open browser tab, including offscreen elements and accessible frames. Returns numbered references, link destinations, editable values, exact choices and visible file inputs.',
@@ -23,37 +35,54 @@ function listTools() {
 	return TOOLS;
 }
 
-async function callTool(name, args, bridge) {
-	if (name !== 'read_page_controls') {
-		throw new Error(`Unknown tool: ${name}`);
-	}
-
-	const url = typeof args?.url === 'string' ? args.url.trim() : '';
-	if (!url) {
-		throw new Error('Parameter "url" is required.');
-	}
-
-	if (!bridge.isConnected()) {
-		return {
-			content: [
-				{
-					type: 'text',
-					text: `Browser extension is not connected. Open your Chromium browser and make sure the extension is installed and enabled (https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf), then retry read_page_controls for ${url}.`
-				}
-			],
-			isError: true
-		};
-	}
-
-	const result = await bridge.sendCommand('read_page_controls', { url });
+function notConnectedResponse(detail) {
 	return {
 		content: [
 			{
 				type: 'text',
-				text: typeof result === 'string' ? result : JSON.stringify(result, null, 2)
+				text: `Browser extension is not connected. Open your Chromium browser and make sure the extension is installed and enabled (${EXTENSION_INSTALL_URL}), then retry ${detail}.`
 			}
-		]
+		],
+		isError: true
 	};
+}
+
+async function callTool(name, args, bridge) {
+	if (name === 'read_open_tabs') {
+		if (!bridge.isConnected()) {
+			return notConnectedResponse('read_open_tabs');
+		}
+		const result = await bridge.sendCommand('read_open_tabs', {});
+		return {
+			content: [
+				{
+					type: 'text',
+					text: typeof result === 'string' ? result : JSON.stringify(result, null, 2)
+				}
+			]
+		};
+	}
+
+	if (name === 'read_page_controls') {
+		const url = typeof args?.url === 'string' ? args.url.trim() : '';
+		if (!url) {
+			throw new Error('Parameter "url" is required.');
+		}
+		if (!bridge.isConnected()) {
+			return notConnectedResponse(`read_page_controls for ${url}`);
+		}
+		const result = await bridge.sendCommand('read_page_controls', { url });
+		return {
+			content: [
+				{
+					type: 'text',
+					text: typeof result === 'string' ? result : JSON.stringify(result, null, 2)
+				}
+			]
+		};
+	}
+
+	throw new Error(`Unknown tool: ${name}`);
 }
 
 module.exports = { listTools, callTool };

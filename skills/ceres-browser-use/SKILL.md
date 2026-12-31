@@ -31,4 +31,5 @@ curl http://127.0.0.1:3219/health
 
 ## Available tools
 
+- `read_open_tabs`: Read the titles, URLs, and tab IDs of open browser tabs and identify active tabs.
 - `read_page_controls`: Read controls and links in an open browser tab by exact `url`.
