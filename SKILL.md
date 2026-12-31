@@ -21,7 +21,7 @@ If a tool call reports that the browser extension is not connected (or `GET http
 
 ## Automatic startup
 
-Run `node launcher.js` (configured in `mcp_config.json` and `.mcp.json`). The launcher checks `http://127.0.0.1:3219/health`, starts `server.js` in the background if it is not already running, and forwards MCP requests to `http://127.0.0.1:3219/mcp`.
+Run `node browser-use/launcher.js` from the repository root as configured in `mcp_config.json` and `.mcp.json`. The launcher checks `http://127.0.0.1:3219/health`, starts `browser-use/server.js` if needed and forwards MCP requests to `http://127.0.0.1:3219/mcp`.
 
 ## Health check
 
@@ -32,4 +32,6 @@ curl http://127.0.0.1:3219/health
 ## Available tools
 
 - `read_open_tabs`: Read the titles, URLs, and tab IDs of open browser tabs and identify active tabs.
+- `read_browser_history`: When asked for browsing history, list the latest 20 distinct pages by default. Set `limit` to request a different count.
+- `read_browser_bookmarks`: When asked for bookmarks, list the full folder tree with titles and URLs.
 - `read_page_controls`: Read controls and links in an open browser tab by exact `url`.

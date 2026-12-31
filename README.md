@@ -151,7 +151,7 @@ This repository includes the standalone `ceres-browser-use` MCP plugin (`plugin.
 It lets your agent read page controls and apply bulk writes and edits directly inside open browser tabs. Unlike heavy browser automation tools, it does not rely on remote debugging ports, CDP sessions, Playwright scripts, or computer-use (CUA) agents. It stays fast, simple, and lightweight by applying changes directly through the Ceres browser extension.
 
 - **Required browser extension**: Install or enable Ceres in Chrome, Edge, Brave, or Opera from the [Chrome Web Store](https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf).
-- **Automatic startup**: MCP clients run `node launcher.js`, which starts `server.js` in the background automatically on `http://127.0.0.1:3219/mcp` if port `3219` is not already listening.
+- MCP clients run `node browser-use/launcher.js` from the repository root. The launcher starts `browser-use/server.js` in the background if the local server is not already running.
 - **Health check**: `GET http://127.0.0.1:3219/health` reports whether the browser extension is connected.
 
 ## Bug Reports and Feedback

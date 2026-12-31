@@ -4,6 +4,7 @@
 !README.md
 !LICENSE
 !favicon-192.png
+!/favicon-mcp.png
 !plugin.json
 !mcp_config.json
 !.mcp.json
@@ -11,7 +12,5 @@
 !SKILL.md
 !skills/
 !skills/**
-!launcher.js
-!server.js
-!tools.js
-!bridge.js
+!/browser-use/
+!/browser-use/**

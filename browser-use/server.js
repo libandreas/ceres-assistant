@@ -12,18 +12,10 @@ const PROTOCOL_VERSION = '2025-03-26';
 
 const bridge = new ExtensionBridge();
 
-function readJsonBody(request, maxBytes = 1024 * 1024) {
+function readJsonBody(request) {
 	return new Promise((resolve, reject) => {
 		const chunks = [];
-		let size = 0;
-		request.on('data', chunk => {
-			size += chunk.length;
-			if (size > maxBytes) {
-				request.destroy(new Error('Request body too large.'));
-				return;
-			}
-			chunks.push(chunk);
-		});
+		request.on('data', chunk => chunks.push(chunk));
 		request.on('error', reject);
 		request.on('end', () => {
 			if (chunks.length === 0) {

@@ -15,6 +15,26 @@ const TOOLS = [
 		}
 	},
 	{
+		name: 'read_browser_history',
+		description: 'List recent distinct HTTP and HTTPS pages with visit times, titles and URLs, newest first. Use only when the user requests browsing history.',
+		inputSchema: {
+			type: 'object',
+			properties: {
+				limit: { type: 'integer', minimum: 1, default: 20, description: 'Number of distinct pages to return.' }
+			},
+			additionalProperties: false
+		}
+	},
+	{
+		name: 'read_browser_bookmarks',
+		description: 'Read the full browser bookmark tree in folder order with titles and URLs. Use only when the user requests bookmarks.',
+		inputSchema: {
+			type: 'object',
+			properties: {},
+			additionalProperties: false
+		}
+	},
+	{
 		name: 'read_page_controls',
 		description: 'Read controls and links in an open browser tab, including offscreen elements and accessible frames. Returns numbered references, link destinations, editable values, exact choices and visible file inputs.',
 		inputSchema: {
@@ -48,11 +68,18 @@ function notConnectedResponse(detail) {
 }
 
 async function callTool(name, args, bridge) {
-	if (name === 'read_open_tabs') {
-		if (!bridge.isConnected()) {
-			return notConnectedResponse('read_open_tabs');
+	if (name === 'read_open_tabs' || name === 'read_browser_history' || name === 'read_browser_bookmarks') {
+		const params = {};
+		if (name === 'read_browser_history' && args?.limit !== undefined) {
+			if (!Number.isSafeInteger(args.limit) || args.limit < 1) {
+				throw new Error('History limit must be a positive integer.');
+			}
+			params.limit = args.limit;
 		}
-		const result = await bridge.sendCommand('read_open_tabs', {});
+		if (!bridge.isConnected()) {
+			return notConnectedResponse(name);
+		}
+		const result = await bridge.sendCommand(name, params);
 		return {
 			content: [
 				{
