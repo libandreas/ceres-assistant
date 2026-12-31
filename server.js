@@ -140,7 +140,7 @@ const server = http.createServer(async (request, response) => {
 			return;
 		}
 
-		if (request.method === 'GET' && url.pathname === '/bridge/poll') {
+		if (request.method === 'POST' && url.pathname === '/bridge/poll') {
 			bridge.handlePoll(request, response);
 			return;
 		}
