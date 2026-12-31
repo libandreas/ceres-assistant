@@ -1,0 +1,12 @@
+{
+  "name": "ceres-browser-use",
+  "displayName": "Ceres Browser Use",
+  "description": "Local MCP server on port 3219 that connects AI agents to the Ceres Chrome extension browser tools.",
+  "version": "0.1.0",
+  "homepage": "https://ceres-assistant.com",
+  "suggestedPrompts": [
+    "Read the page controls on my open browser tab",
+    "Inspect the form fields and buttons on the current page",
+    "Check the available links and inputs in my browser tab"
+  ]
+}

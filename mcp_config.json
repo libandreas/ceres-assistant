@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ceres-browser-use": {
+      "command": "node",
+      "args": ["launcher.js"]
+    }
+  }
+}

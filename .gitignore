@@ -1,0 +1,16 @@
+# Ignore everything in the workspace except the MCP plugin files
+*
+!.gitignore
+!README.md
+!LICENSE
+!plugin.json
+!mcp_config.json
+!.mcp.json
+!mcp.json
+!SKILL.md
+!skills/
+!skills/**
+!launcher.js
+!server.js
+!tools.js
+!bridge.js
