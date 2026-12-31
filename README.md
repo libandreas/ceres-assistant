@@ -144,12 +144,14 @@ Configure your provider and model in the sidebar, then add a file or selection a
 
 Data handling depends on your selected providers and features. Hosted providers receive the content sent to them. Requests to a local Ollama or LM Studio endpoint are processed locally.
 
-## Browser Use MCP Plugin
+## Ceres Browser Use MCP
 
-This repository also includes the standalone `ceres-browser-use` MCP plugin (`plugin.json`, `mcp_config.json`, `.mcp.json`, `SKILL.md`), which connects MCP-compatible AI agents to the Ceres browser extension through a local server on `http://127.0.0.1:3219/mcp`.
+This repository includes the standalone `ceres-browser-use` MCP plugin (`plugin.json`, `mcp_config.json`, `.mcp.json`, `SKILL.md`) for anyone who wants to integrate Ceres Assistant into their AI workflow.
 
-- **Required browser extension**: Install or enable the Ceres extension in Chrome, Edge, Brave, or Opera from the [Chrome Web Store](https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf).
-- **Automatic startup**: MCP clients run `node launcher.js`, which starts `server.js` in the background automatically if port `3219` is not already listening.
+It lets your agent read page controls and apply bulk writes and edits directly inside open browser tabs. Unlike heavy browser automation tools, it does not rely on remote debugging ports, CDP sessions, Playwright scripts, or computer-use (CUA) agents. It stays fast, simple, and lightweight by applying changes directly through the Ceres browser extension.
+
+- **Required browser extension**: Install or enable Ceres in Chrome, Edge, Brave, or Opera from the [Chrome Web Store](https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf).
+- **Automatic startup**: MCP clients run `node launcher.js`, which starts `server.js` in the background automatically on `http://127.0.0.1:3219/mcp` if port `3219` is not already listening.
 - **Health check**: `GET http://127.0.0.1:3219/health` reports whether the browser extension is connected.
 
 ## Bug Reports and Feedback

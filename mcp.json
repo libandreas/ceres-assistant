@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "browser-mcp": {
+    "browser-use": {
       "type": "http",
       "url": "http://127.0.0.1:3219/mcp"
     }
