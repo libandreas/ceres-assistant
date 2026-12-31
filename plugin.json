@@ -1,6 +1,6 @@
 {
   "name": "ceres-assistant",
-  "displayName": "Ceres Assistant",
+  "displayName": "Ceres Browser Use",
   "description": "Integrate Ceres Assistant into your AI workflow to apply changes and bulk writes directly in your browser, without heavy CDP, debugging, or computer-use automation.",
   "version": "0.1.0",
   "logo": "favicon-192.png",
