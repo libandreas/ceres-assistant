@@ -38,7 +38,7 @@ async function callTool(name, args, bridge) {
 			content: [
 				{
 					type: 'text',
-					text: `Chrome extension bridge is not connected yet. Received read_page_controls for ${url}.`
+					text: `Browser extension is not connected. Open your Chromium browser and make sure the extension is installed and enabled (https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf), then retry read_page_controls for ${url}.`
 				}
 			],
 			isError: true

@@ -144,6 +144,14 @@ Configure your provider and model in the sidebar, then add a file or selection a
 
 Data handling depends on your selected providers and features. Hosted providers receive the content sent to them. Requests to a local Ollama or LM Studio endpoint are processed locally.
 
+## Browser Use MCP Plugin
+
+This repository also includes the standalone `ceres-browser-use` MCP plugin (`plugin.json`, `mcp_config.json`, `.mcp.json`, `SKILL.md`), which connects MCP-compatible AI agents to the Ceres browser extension through a local server on `http://127.0.0.1:3219/mcp`.
+
+- **Required browser extension**: Install or enable the Ceres extension in Chrome, Edge, Brave, or Opera from the [Chrome Web Store](https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf).
+- **Automatic startup**: MCP clients run `node launcher.js`, which starts `server.js` in the background automatically if port `3219` is not already listening.
+- **Health check**: `GET http://127.0.0.1:3219/health` reports whether the browser extension is connected.
+
 ## Bug Reports and Feedback
 https://ceres-assistant.com/web/contact.php
 

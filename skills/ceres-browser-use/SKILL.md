@@ -5,7 +5,19 @@ description: Local MCP server on port 3219 that bridges AI agents to the Ceres C
 
 # Ceres Browser Use
 
-Connects any MCP-compatible AI agent to the local Ceres Chrome extension through a local bridge server on `http://127.0.0.1:3219/mcp`.
+Connects any MCP-compatible AI agent to the local browser extension through a local bridge server on `http://127.0.0.1:3219/mcp`.
+
+## Required browser extension
+
+This MCP server communicates with the Ceres browser extension (works in Google Chrome, Microsoft Edge, Brave, Opera, and other Chromium-based browsers):
+
+- Install URL: https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf
+
+If a tool call reports that the browser extension is not connected (or `GET http://127.0.0.1:3219/health` shows `"extensionConnected": false`), tell the user to:
+
+1. Open their Chromium browser if it is closed.
+2. Install or enable the browser extension from https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf if it is not installed yet.
+3. Reload the extension in `chrome://extensions` and refresh the target tab if it was just installed or updated.
 
 ## Automatic startup
 
