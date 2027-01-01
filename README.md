@@ -1,69 +1,70 @@
-# Ceres Browser Use
+# Ceres Browser Use MCP Server
 
-Use your AI assistant with the Chrome tabs you already have open. Find a page, compare options or follow a link without leaving your signed-in session.
+Connect your Chrome browser to computer agents and MCP clients using the tabs you already have open. Read pages, compare options, click controls and apply AI suggestions directly inside your signed-in session.
 
-> “Find the two hotel tabs I have open, compare their cancellation policies and open the map for the cheaper one.”
+## Why Ceres Browser Use
 
-### Why everyday tasks take fewer steps
+- **Works with your existing Chrome session:** No separate browser, script or Chrome remote debugging (CDP) required.
+- **Fewer steps for everyday tasks:** Reads dropdown choices without opening them and finds links below the fold without scrolling, returning labels and destinations directly.
+- **Apply AI Suggestions:** Fill text fields, select dropdown options, click controls and attach local files in one ordered request.
 
-The extension can read the choices in a standard dropdown without opening it, or find a link below the fold without scrolling. Your assistant gets the labels and destinations directly. You don’t need a separate browser, a script or Chrome remote debugging (CDP).
+> [!IMPORTANT]
+> **Clicks and form changes take effect immediately.** Review the page and files before authorizing them. Some sites upload files as soon as they are selected.
 
-## Get started
+## Connect the Chrome Extension to Computer Agents
 
-**The plugin requires [Ceres Assistant for Chrome](https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf).** Enable the extension in the profile you use and keep Chrome running. Install [Node.js with npm](https://nodejs.org/) and [Git](https://git-scm.com/downloads) on the same computer.
-
-If your assistant asks for an MCP startup command, use this to run the server directly from GitHub.
+1. Install and enable **[Ceres Assistant for Chrome](https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf)** in the Chrome profile you use and keep Chrome running.
+2. Install [Node.js](https://nodejs.org/) and [Git](https://git-scm.com/downloads) on the same computer.
+3. Clone this repository locally:
 
 ```sh
-npx -y github:libandreas/ceres-browser-use
+git clone https://github.com/libandreas/ceres-browser-use.git
+cd ceres-browser-use
 ```
 
-For app-specific setup, expand one of the guides below. You only need to register the server once per client.
+4. Register the MCP server in your client using `node /path/to/ceres-browser-use/launcher.js`.
 
 <details>
 <summary><strong>Antigravity</strong></summary>
 
-Install the [GitHub plugin](https://github.com/libandreas/ceres-browser-use) with the Antigravity CLI.
+Install the GitHub plugin with the Antigravity CLI:
 
 ```sh
 agy plugin install https://github.com/libandreas/ceres-browser-use
 ```
 
-The plugin sets up MCP automatically. Look for `ceres-browser-use_browser-use` in the tool list.
+Look for `ceres-browser-use_browser-use` in the tool list.
 
 </details>
 
 <details>
 <summary><strong>Claude Code</strong></summary>
 
-Run this in your project folder. For access across projects, add `--scope user` before `--transport`.
+Run this in your project folder (add `--scope user` before `--transport` for all projects):
 
 ```sh
-claude mcp add --transport stdio browser-use -- npx -y github:libandreas/ceres-browser-use
+claude mcp add --transport stdio browser-use -- node /path/to/ceres-browser-use/launcher.js
 ```
 
-Open Claude Code in that folder and type `/mcp` to check the connection. [Claude Code MCP guide](https://code.claude.com/docs/en/mcp)
+Type `/mcp` in Claude Code to verify the connection.
 
 </details>
 
 <details>
 <summary><strong>Codex in ChatGPT Desktop or Codex CLI</strong></summary>
 
-In **Settings → MCP servers → Add server**, select **STDIO**.
+In **Settings → MCP servers → Add server**, select **STDIO**:
 
 | Field | Value |
 | --- | --- |
 | Name | `browser-use` |
-| Command | `npx` |
-| First argument | `-y` |
-| Second argument | `github:libandreas/ceres-browser-use` |
+| Command | `node` |
+| First argument | `/path/to/ceres-browser-use/launcher.js` |
 
-Save, select **Restart** and type `/mcp` in the chat box.
-
-Prefer the terminal? The desktop app and CLI [share MCP settings](https://learn.chatgpt.com/docs/extend/mcp), so you can use this command instead.
+Or from the terminal:
 
 ```sh
-codex mcp add browser-use -- npx -y github:libandreas/ceres-browser-use
+codex mcp add browser-use -- node /path/to/ceres-browser-use/launcher.js
 ```
 
 </details>
@@ -71,44 +72,28 @@ codex mcp add browser-use -- npx -y github:libandreas/ceres-browser-use
 <details>
 <summary><strong>Other MCP clients · JSON and HTTP</strong></summary>
 
-Copy the `browser-use` entry from [the stdio configuration](.mcp.json) into your client’s `mcpServers` settings.
+Add this entry to your client’s `mcpServers` configuration (see [.mcp.json](.mcp.json)):
 
 ```json
 {
   "mcpServers": {
     "browser-use": {
-      "command": "npx",
-      "args": ["-y", "github:libandreas/ceres-browser-use"]
+      "command": "node",
+      "args": ["/path/to/ceres-browser-use/launcher.js"]
     }
   }
 }
 ```
 
-For HTTP, start the server with the `npx` command above and use [mcp.json](mcp.json) to connect to `http://127.0.0.1:3219/mcp`. From a local checkout, you can start it with `node launcher.js`.
+For HTTP, start the server with `node launcher.js` and connect to `http://127.0.0.1:3219/mcp` (see [mcp.json](mcp.json)).
 
 </details>
 
-## Try it in Chrome
+## Apply AI Suggestions to Forms
 
-| Ask your assistant | What it can do |
-| --- | --- |
-| “Where did I save that recipe?” | Find pages in open tabs, recent history and bookmark folders. |
-| “List the photo URLs from this listing.” | List the image URLs on the page, including images in accessible frames. |
-| “What are my delivery options?” | Read page text, links and form choices, or inspect a screenshot. |
-| “Open the guide, scroll down half a screen and click Next.” | Open a tab, scroll in either direction and click a specific control. |
-| “Fill in the title, choose the category and attach these two photos.” | Apply several changes to one form and report each result. |
+Ask your agent to run `read-page-controls` first. It uses the exact tab URL and numbered references from that reading to send a single `apply-browser-changes` call.
 
-> [!IMPORTANT]
-> **Clicks and form changes take effect immediately.** Check the page and files before authorizing them. Some sites upload files as soon as they are selected. Your assistant may send screenshots, form values and browsing data to its model provider.
-
-<details>
-<summary><strong>Fill a form and attach local files</strong></summary>
-
-Ask your assistant to run `read-page-controls` first. It uses the exact tab URL and numbered fields from that reading for one `apply-browser-changes` call. MCP edits bypass the sidebar’s Apply and Reject buttons.
-
-For attachments, create a folder named `Browser Attachments` in your home directory and place only files you want to share there. To use a different folder, set `BROWSER_USE_ATTACHMENT_DIR` to an absolute directory before starting the local server. Restart the server if it is already running. All clients connected to that server share this setting.
-
-The assistant sends a path relative to that folder or an absolute path inside it. The local server reads each file separately and sends its name, type, modification time and Base64 data to the extension. The tool result contains the status, without the file contents.
+For file attachments, create a `Browser Attachments` folder in your home directory (or set `BROWSER_USE_ATTACHMENT_DIR` to an absolute path before starting the server) and place only files you want to share there.
 
 ```json
 {
@@ -116,44 +101,11 @@ The assistant sends a path relative to that folder or an absolute path inside it
   "changes": [
     { "action": "write", "reference": 2, "text": "Oak desk" },
     { "action": "select", "reference": 3, "values": ["used"] },
-    { "action": "attach", "reference": 5, "path": "front.jpg" },
-    { "action": "attach", "reference": 5, "path": "side.jpg" }
+    { "action": "attach", "reference": 5, "path": "front.jpg" }
   ]
 }
 ```
 
-Write replaces the whole field. Select takes exact option values. Repeat Attach on the same input only if it accepts multiple files. A successful selection or drop does not confirm upload completion. Review the individual results before retrying failed changes.
+## Connection Check
 
-</details>
-
-<details>
-<summary><strong>All 12 tools · 8 for reading and 4 for actions</strong></summary>
-
-| Tool | What it does |
-| --- | --- |
-| `read-open-tabs` | Lists web tabs with titles, URLs, IDs and active status. |
-| `read-browser-history` | Returns the latest 20 distinct pages by default. Change `limit` to request more or fewer. |
-| `read-browser-bookmarks` | Returns the entire bookmark tree, including folders. |
-| `read-url-or-tab-context` | Reads a specified URL as Markdown. |
-| `read-page-controls` | Lists numbered buttons, fields, links and choices in an open tab. |
-| `read-active-screen` | Captures the visible area of the active tab as a PNG. |
-| `read-links` | Lists link destinations in page order. |
-| `read-image-sources` | Lists unique image URLs. |
-| `read-file-sources` | Lists likely download links, embedded files and media URLs using page markup. Returns unique URLs without checking filename extensions or starting downloads. |
-| `open-new-tab` | Opens and activates a web page, then returns its tab ID and final URL. |
-| `scroll-page` | Scrolls the active tab by a percentage of its visible height. Use `50` for half a screen down or `-50` for up. |
-| `pointer-use` | Clicks a numeric reference from a fresh `read-page-controls` call for the exact tab URL. Check the page after each click. |
-| `apply-browser-changes` | Writes text, selects choices and attaches local files in order on one page. |
-
-For links and images, omit `url` to use the active tab. When given a URL, the text, link and image tools prefer an open tab. Otherwise they fetch the page without cookies. Open signed-in pages in Chrome first.
-
-MCP skips the extension’s chat length limit. Your client may apply its own limits.
-
-</details>
-
-<details>
-<summary><strong>Connection troubleshooting</strong></summary>
-
-With your assistant running, open the [local connection status](http://127.0.0.1:3219/health) and look for `"extensionConnected": true`. If it says `false`, check that Ceres Assistant is enabled at `chrome://extensions` in the right profile. After installing or reloading the extension, refresh any tabs you already had open.
-
-</details>
+With the server running, open [http://127.0.0.1:3219/health](http://127.0.0.1:3219/health) and confirm `"extensionConnected": true`. If it is `false`, check that Ceres Assistant is enabled at `chrome://extensions` in the active profile and refresh open tabs.

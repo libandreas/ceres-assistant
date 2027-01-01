@@ -1,5 +1,19 @@
-node_modules/
-*.log
-.env
-.env.*
-*.tgz
+# Ignore everything in the project by default
+*
+
+# Allow only Ceres Browser Use MCP server files
+!.gitignore
+!.mcp.json
+!bridge.js
+!favicon-mcp.png
+!launcher.js
+!LICENSE
+!mcp.json
+!mcp_config.json
+!plugin.json
+!README.md
+!server.js
+!SKILL.md
+!skills/
+!skills/**
+!tools.js
