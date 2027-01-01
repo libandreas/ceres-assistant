@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "logo": "favicon-mcp.png",
   "homepage": "https://ceres-assistant.com",
-  "repository": "https://github.com/libandreas/ceres-browser-use",
+  "repository": "https://github.com/libandreas/ceres-assistant",
   "suggestedPrompts": [
     "Read the page controls on my open browser tab",
     "Inspect the form fields and buttons on the current page",

@@ -18,11 +18,11 @@ Connect your Chrome browser to computer agents and MCP clients using the tabs yo
 3. Clone this repository locally:
 
 ```sh
-git clone https://github.com/libandreas/ceres-browser-use.git
-cd ceres-browser-use
+git clone https://github.com/libandreas/ceres-assistant.git
+cd ceres-assistant
 ```
 
-4. Register the MCP server in your client using `node /path/to/ceres-browser-use/launcher.js`.
+4. Register the MCP server in your client using `node /path/to/ceres-assistant/launcher.js`.
 
 <details>
 <summary><strong>Antigravity</strong></summary>
@@ -30,7 +30,7 @@ cd ceres-browser-use
 Install the GitHub plugin with the Antigravity CLI:
 
 ```sh
-agy plugin install https://github.com/libandreas/ceres-browser-use
+agy plugin install https://github.com/libandreas/ceres-assistant
 ```
 
 Look for `ceres-browser-use_browser-use` in the tool list.
@@ -43,7 +43,7 @@ Look for `ceres-browser-use_browser-use` in the tool list.
 Run this in your project folder (add `--scope user` before `--transport` for all projects):
 
 ```sh
-claude mcp add --transport stdio browser-use -- node /path/to/ceres-browser-use/launcher.js
+claude mcp add --transport stdio browser-use -- node /path/to/ceres-assistant/launcher.js
 ```
 
 Type `/mcp` in Claude Code to verify the connection.
@@ -59,12 +59,12 @@ In **Settings → MCP servers → Add server**, select **STDIO**:
 | --- | --- |
 | Name | `browser-use` |
 | Command | `node` |
-| First argument | `/path/to/ceres-browser-use/launcher.js` |
+| First argument | `/path/to/ceres-assistant/launcher.js` |
 
 Or from the terminal:
 
 ```sh
-codex mcp add browser-use -- node /path/to/ceres-browser-use/launcher.js
+codex mcp add browser-use -- node /path/to/ceres-assistant/launcher.js
 ```
 
 </details>
@@ -79,7 +79,7 @@ Add this entry to your client’s `mcpServers` configuration (see [.mcp.json](.m
   "mcpServers": {
     "browser-use": {
       "command": "node",
-      "args": ["/path/to/ceres-browser-use/launcher.js"]
+      "args": ["/path/to/ceres-assistant/launcher.js"]
     }
   }
 }
