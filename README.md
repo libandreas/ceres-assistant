@@ -1,34 +1,71 @@
 # Ceres Browser Use
 
-Connect an MCP client to your existing browser session through the [Chrome extension](https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf). The four tools only read browser data.
+Ask your AI assistant about the browser you already have open. Find a tab you lost, look up a bookmark, or check which options a form offers before you fill it in.
 
-## Set up Antigravity
+> “I have a dozen travel tabs open. Which ones are hotel booking pages, and what room types can I choose on each one?”
 
-Install Node.js with npm and Git. Enable the browser extension, then install the plugin from GitHub with the Antigravity CLI.
+Your assistant can find the relevant tabs by title and URL, then read the choices in each booking form. **You stay in control of the page.** The four tools can read information, but they can't click buttons, change fields or submit a booking.
+
+## Why use the browser extension?
+
+Some browser automation tools ask you to start a separate browser, enable remote debugging or write a script that tells the browser where to click. Ceres Browser Use connects to your existing tabs through the extension. You keep your signed-in session and can ask a question in plain language.
+
+The extension reads links, buttons and form fields directly from the page. For example, it can report the choices in a dropdown even when the dropdown is closed, or find a link further down the page without scrolling. Your assistant gets the labels and values as text, so it doesn't have to guess from a screenshot.
+
+## Get started
+
+1. Install the [browser extension from the Chrome Web Store](https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf) in the browser profile you use. Keep the browser open.
+2. Install [Node.js](https://nodejs.org/) with npm and [Git](https://git-scm.com/downloads) if you don't already have them.
+3. Choose **one** of the setup options below. MCP is the connection that lets your AI assistant use the browser tools.
+
+### Antigravity
+
+Install the plugin from [the GitHub repository](https://github.com/libandreas/ceres-browser-use). If you use the Antigravity CLI, run this command once.
 
 ```sh
 agy plugin install https://github.com/libandreas/ceres-browser-use
 ```
 
-The plugin registers the `browser-use` MCP server through `mcp_config.json`. Its tools appear under `ceres-browser-use_browser-use`. You only need one registration.
+The plugin sets up the MCP server automatically. Look for `ceres-browser-use_browser-use` in Antigravity's tool list.
 
-## Other MCP clients
+### Other AI assistants with MCP support
 
-Use the stdio settings in [.mcp.json](.mcp.json) or configure the client to run this command.
+If your assistant asks for a startup command, use this to run the server directly from GitHub.
 
 ```sh
 npx -y github:libandreas/ceres-browser-use
 ```
 
-The launcher starts the server on port 3219 if needed. For HTTP clients, use [mcp.json](mcp.json) with the server running at `http://127.0.0.1:3219/mcp`. To start from a local checkout, run `node launcher.js` in the repository root.
+If it asks for JSON, add the `browser-use` entry to your existing `mcpServers` settings.
 
-## Tools
+```json
+{
+  "mcpServers": {
+    "browser-use": {
+      "command": "npx",
+      "args": ["-y", "github:libandreas/ceres-browser-use"]
+    }
+  }
+}
+```
 
-| Tool | Result |
-| --- | --- |
-| `read_open_tabs` | Open HTTP and HTTPS tabs, IDs and active status |
-| `read_page_controls` | Controls and links in an open tab identified by its exact URL |
-| `read_browser_history` | Latest 20 distinct pages by default, or a positive integer `limit` |
-| `read_browser_bookmarks` | Full bookmark tree including folder names and URLs |
+Your assistant starts the server when needed. There’s no need to run the command in a separate terminal as well.
 
-History, bookmarks and form values can contain private information. Only connect trusted clients. Check `http://127.0.0.1:3219/health` for the extension connection status.
+## Try it
+
+Start with **“Which tabs do I have open?”** Then try one of these questions.
+
+| Ask your assistant | Tool | What it reads |
+| --- | --- | --- |
+| “Which of my open tabs are on GitHub?” | `read_open_tabs` | Titles, URLs, tab IDs and active status for open web pages |
+| “What delivery options are on the checkout page?” | `read_page_controls` | Links, buttons, form values and available choices in the open tab |
+| “Find the recipe I saw in the last 50 pages I visited.” | `read_browser_history` | The 20 most recent distinct pages by default. Set `limit` to request more or fewer. |
+| “Which folder did I save the train timetable in?” | `read_browser_bookmarks` | The full bookmark tree, including folder names, titles and URLs |
+
+**Privacy:** The server runs on your computer. Your AI assistant receives the results of each tool it calls and may send them to its model provider. A bookmark request returns every folder, and form fields can contain personal details. Only connect an assistant you trust.
+
+## If the browser doesn't connect
+
+With your assistant running, open the [local connection status](http://127.0.0.1:3219/health). Look for `"extensionConnected": true`. If it says `false`, check that the extension is enabled in the right browser profile. Refresh any tabs that were open before you installed the extension.
+
+For an HTTP client, use [mcp.json](mcp.json) with the server running at `http://127.0.0.1:3219/mcp`. To run a local checkout, use `node launcher.js` from the repository root.
