@@ -96,26 +96,53 @@ For HTTP, start the server with the `npx` command above and use [mcp.json](mcp.j
 | “List the photo URLs from this listing.” | List the image URLs on the page, including images in accessible frames. |
 | “What are my delivery options?” | Read page text, links and form choices, or inspect a screenshot. |
 | “Open the guide, scroll down half a screen and click Next.” | Open a tab, scroll in either direction and click a specific control. |
+| “Fill in the title, choose the category and attach these two photos.” | Apply several changes to one form and report each result. |
 
 > [!IMPORTANT]
-> **Clicks take effect immediately.** A click can submit a form or change account settings. Review the target before authorizing it. Your assistant may send screenshots, form values and browsing data to its model provider.
+> **Clicks and form changes take effect immediately.** Check the page and files before authorizing them. Some sites upload files as soon as they are selected. Your assistant may send screenshots, form values and browsing data to its model provider.
 
 <details>
-<summary><strong>All 11 tools · 8 for reading and 3 for actions</strong></summary>
+<summary><strong>Fill a form and attach local files</strong></summary>
+
+Ask your assistant to run `read-page-controls` first. It uses the exact tab URL and numbered fields from that reading for one `apply-browser-changes` call. MCP edits bypass the sidebar’s Apply and Reject buttons.
+
+For attachments, create a folder named `Browser Attachments` in your home directory and place only files you want to share there. To use a different folder, set `BROWSER_USE_ATTACHMENT_DIR` to an absolute directory before starting the local server. Restart the server if it is already running. All clients connected to that server share this setting.
+
+The assistant sends a path relative to that folder or an absolute path inside it. The local server reads each file separately and sends its name, type, modification time and Base64 data to the extension. The tool result contains the status, without the file contents.
+
+```json
+{
+  "url": "https://example.com/listing",
+  "changes": [
+    { "action": "write", "reference": 2, "text": "Oak desk" },
+    { "action": "select", "reference": 3, "values": ["used"] },
+    { "action": "attach", "reference": 5, "path": "front.jpg" },
+    { "action": "attach", "reference": 5, "path": "side.jpg" }
+  ]
+}
+```
+
+Write replaces the whole field. Select takes exact option values. Repeat Attach on the same input only if it accepts multiple files. A successful selection or drop does not confirm upload completion. Review the individual results before retrying failed changes.
+
+</details>
+
+<details>
+<summary><strong>All 12 tools · 8 for reading and 4 for actions</strong></summary>
 
 | Tool | What it does |
 | --- | --- |
-| `read_open_tabs` | Lists web tabs with titles, URLs, IDs and active status. |
-| `read_browser_history` | Returns the latest 20 distinct pages by default. Change `limit` to request more or fewer. |
-| `read_browser_bookmarks` | Returns the entire bookmark tree, including folders. |
-| `read_url_or_tab_context` | Reads a specified URL as Markdown. |
-| `read_page_controls` | Lists numbered buttons, fields, links and choices in an open tab. |
-| `read_active_screen` | Captures the visible area of the active tab as a PNG. |
-| `read_links` | Lists link destinations in page order. |
-| `read_image_sources` | Lists unique image URLs. |
-| `open_new_tab` | Opens and activates a web page, then returns its tab ID and final URL. |
-| `scroll_page` | Scrolls the active tab by a percentage of its visible height. Use `50` for half a screen down or `-50` for up. |
-| `pointer_use` | Clicks a numeric reference from a fresh `read_page_controls` call for the exact tab URL. Check the page after each click. |
+| `read-open-tabs` | Lists web tabs with titles, URLs, IDs and active status. |
+| `read-browser-history` | Returns the latest 20 distinct pages by default. Change `limit` to request more or fewer. |
+| `read-browser-bookmarks` | Returns the entire bookmark tree, including folders. |
+| `read-url-or-tab-context` | Reads a specified URL as Markdown. |
+| `read-page-controls` | Lists numbered buttons, fields, links and choices in an open tab. |
+| `read-active-screen` | Captures the visible area of the active tab as a PNG. |
+| `read-links` | Lists link destinations in page order. |
+| `read-image-sources` | Lists unique image URLs. |
+| `open-new-tab` | Opens and activates a web page, then returns its tab ID and final URL. |
+| `scroll-page` | Scrolls the active tab by a percentage of its visible height. Use `50` for half a screen down or `-50` for up. |
+| `pointer-use` | Clicks a numeric reference from a fresh `read-page-controls` call for the exact tab URL. Check the page after each click. |
+| `apply-browser-changes` | Writes text, selects choices and attaches local files in order on one page. |
 
 For links and images, omit `url` to use the active tab. When given a URL, the text, link and image tools prefer an open tab. Otherwise they fetch the page without cookies. Open signed-in pages in Chrome first.
 

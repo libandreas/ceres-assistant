@@ -31,14 +31,15 @@ curl http://127.0.0.1:3219/health
 
 ## Available tools
 
-- `read_open_tabs`: Read the titles, URLs, and tab IDs of open browser tabs and identify active tabs.
-- `read_url_or_tab_context`: Pass an absolute HTTP or HTTPS `url` to read page content as Markdown. Prefer the exact open tab URL for signed-in pages.
-- `read_active_screen`: When asked to inspect the screen, capture the visible part of the active browser tab as a PNG. This takes no arguments.
-- `read_links`: List link destinations in page order. Pass an HTTP or HTTPS `url`, or omit it to inspect the active tab.
-- `read_image_sources`: List unique image URLs from a specified HTTP or HTTPS `url` or the active tab.
-- `open_new_tab`: Open and activate an HTTP or HTTPS `url`. Use the returned final URL for further calls.
-- `scroll_page`: Scroll the active tab by a nonzero `percent` of the viewport height. Positive values move down and negative values move up.
-- `pointer_use`: Click only when authorized. Call `read_page_controls` immediately before each click. Pass the exact top-level `url` and numeric `reference`. Never guess a reference. Check the result before reporting success.
-- `read_browser_history`: When asked for browsing history, list the latest 20 distinct pages by default. Set `limit` to request a different count.
-- `read_browser_bookmarks`: When asked for bookmarks, list the full folder tree with titles and URLs.
-- `read_page_controls`: Read controls and links in an open browser tab by exact `url`.
+- `read-open-tabs`: Read the titles, URLs, and tab IDs of open browser tabs and identify active tabs.
+- `read-url-or-tab-context`: Pass an absolute HTTP or HTTPS `url` to read page content as Markdown. Prefer the exact open tab URL for signed-in pages.
+- `read-active-screen`: When asked to inspect the screen, capture the visible part of the active browser tab as a PNG. This takes no arguments.
+- `read-links`: List link destinations in page order. Pass an HTTP or HTTPS `url`, or omit it to inspect the active tab.
+- `read-image-sources`: List unique image URLs from a specified HTTP or HTTPS `url` or the active tab.
+- `open-new-tab`: Open and activate an HTTP or HTTPS `url`. Use the returned final URL for further calls.
+- `scroll-page`: Scroll the active tab by a nonzero `percent` of the viewport height. Positive values move down and negative values move up.
+- `pointer-use`: Click only when authorized. Call `read-page-controls` immediately before each click. Pass the exact top-level `url` and numeric `reference`. Never guess a reference. Check the result before reporting success.
+- `read-browser-history`: When asked for browsing history, list the latest 20 distinct pages by default. Set `limit` to request a different count.
+- `read-browser-bookmarks`: When asked for bookmarks, list the full folder tree with titles and URLs.
+- `read-page-controls`: Read controls and links in an open browser tab by exact `url`.
+- `apply-browser-changes`: Apply only authorized changes. First call `read-page-controls` for the exact top-level `url`. Use its numeric references in an ordered `changes` array. Use `write` with the complete replacement `text`, `select` with exact string `values`, or `attach` with one local `path` per file. Pass paths only. Do not read or encode file contents for attachment. The default folder is `Browser Attachments` in the user's home directory, configurable with `BROWSER_USE_ATTACHMENT_DIR`. File selection may start an upload immediately. Report each failure, verify the result and never treat file selection as proof of upload completion. Get a fresh reading before retrying only failed edits.

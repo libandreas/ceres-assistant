@@ -40,7 +40,7 @@ function sendJson(response, statusCode, payload) {
 }
 
 function isAllowedExtensionOrigin(origin) {
-	return typeof origin === 'string' && /^chrome-extension:\/\/[a-p]{32}$/.test(origin);
+	return origin === 'chrome-extension://aihinngjfokcpfnlndlpdhgmibohknaf';
 }
 
 async function handleJsonRpc(message) {
