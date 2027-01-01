@@ -32,6 +32,9 @@ curl http://127.0.0.1:3219/health
 ## Available tools
 
 - `read_open_tabs`: Read the titles, URLs, and tab IDs of open browser tabs and identify active tabs.
+- `read_url_or_tab_context`: Pass an absolute HTTP or HTTPS `url` to read page content as Markdown. Prefer the exact open tab URL for signed-in pages.
+- `read_active_screen`: When asked to inspect the screen, capture the visible part of the active browser tab as a PNG. This takes no arguments.
+- `read_links`: List link destinations in page order. Pass an HTTP or HTTPS `url`, or omit it to inspect the active tab.
 - `read_browser_history`: When asked for browsing history, list the latest 20 distinct pages by default. Set `limit` to request a different count.
 - `read_browser_bookmarks`: When asked for bookmarks, list the full folder tree with titles and URLs.
 - `read_page_controls`: Read controls and links in an open browser tab by exact `url`.

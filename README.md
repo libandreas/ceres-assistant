@@ -6,7 +6,7 @@ Ask your AI assistant to find a tab you lost, look up a bookmark or check which 
 
 > “I have a dozen travel tabs open. Which ones are hotel booking pages, and what room types can I choose on each one?”
 
-Your assistant can find the relevant tabs by title and URL, then read the choices in each booking form. **You stay in control of the page.** The four tools can read information, but they can't click buttons, change fields or submit a booking.
+Your assistant can find the booking tabs, read the room descriptions and list the choices in each form. **All seven tools are read-only.** They can inspect the page and take a screenshot, but they can't click buttons, change fields or submit a booking.
 
 ## Why use the browser extension?
 
@@ -91,11 +91,16 @@ Start with **“Which tabs do I have open?”** Then try one of these questions.
 | Ask your assistant | Tool | What it reads |
 | --- | --- | --- |
 | “Which of my open tabs are on GitHub?” | `read_open_tabs` | Titles, URLs, tab IDs and active status for open web pages |
+| “Summarize the article in this tab.” | `read_url_or_tab_context` | Page content as Markdown from the URL you specify |
+| “Can you see the error message on my screen?” | `read_active_screen` | A PNG screenshot of the visible area of the active tab |
+| “List the links on this page.” | `read_links` | Link destinations in page order, including accessible frames. Omit the URL to use the active tab. |
 | “What delivery options are on the checkout page?” | `read_page_controls` | Links, buttons, form values and available choices in the open tab |
 | “Find the recipe I saw in the last 50 pages I visited.” | `read_browser_history` | The 20 most recent distinct pages by default. Set `limit` to request more or fewer. |
 | “Which folder did I save the train timetable in?” | `read_browser_bookmarks` | The full bookmark tree, including folder names, titles and URLs |
 
-**Privacy:** The server runs on your computer. Your AI assistant receives the results of each tool it calls and may send them to its model provider. A bookmark request returns every folder, and form fields can contain personal details. Only connect an assistant you trust.
+For page text and links, the extension looks for a matching open tab first. If the page isn't open, it fetches the URL without cookies. Open the page in Chrome first if it needs a login or loads its content with JavaScript.
+
+**Privacy:** The MCP server sends the results to your assistant without applying the extension's chat length limit. Your assistant may have its own limits and may send results to its model provider. Screenshots, form fields and bookmarks can contain private information. Only connect an assistant you trust.
 
 ## If the browser doesn't connect
 
