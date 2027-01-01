@@ -36,6 +36,7 @@ curl http://127.0.0.1:3219/health
 - `read-active-screen`: When asked to inspect the screen, capture the visible part of the active browser tab as a PNG. This takes no arguments.
 - `read-links`: List link destinations in page order. Pass an HTTP or HTTPS `url`, or omit it to inspect the active tab.
 - `read-image-sources`: List unique image URLs from a specified HTTP or HTTPS `url` or the active tab.
+- `read-file-sources`: Find likely download links, embedded files and media on an HTTP or HTTPS `url` or the active tab. Results are unverified and `blob:` URLs are temporary. For buttons that generate files on click, inspect `read-page-controls`.
 - `open-new-tab`: Open and activate an HTTP or HTTPS `url`. Use the returned final URL for further calls.
 - `scroll-page`: Scroll the active tab by a nonzero `percent` of the viewport height. Positive values move down and negative values move up.
 - `pointer-use`: Click only when authorized. Call `read-page-controls` immediately before each click. Pass the exact top-level `url` and numeric `reference`. Never guess a reference. Check the result before reporting success.

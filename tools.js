@@ -63,6 +63,15 @@ const TOOLS = [
 		}
 	},
 	{
+		name: 'read_file_sources',
+		description: 'List unique likely download, embedded file and media URLs, one per line. Uses page markup, not filename extensions. Reads a matching tab and accessible frames or fetches HTML without cookies. Does not verify links or start downloads. Blob URLs are temporary.',
+		inputSchema: {
+			type: 'object',
+			properties: { url: { type: ['string', 'null'], description: 'HTTP or HTTPS page URL. Omit or pass null for the active tab.' } },
+			additionalProperties: false
+		}
+	},
+	{
 		name: 'read_image_sources',
 		description: 'Read image sources from a URL or the active browser tab, including accessible iframes. Uses a matching open tab, otherwise fetches HTML without cookies or executing scripts. Returns only image URLs, one per line, within the general context limit.',
 		inputSchema: {
@@ -281,7 +290,7 @@ async function callTool(name, args, bridge) {
 		if (!Number.isSafeInteger(args?.reference) || args.reference < 1) throw new Error('Provide a positive integer reference from read-page-controls.');
 		params.reference = args.reference;
 	}
-	const optionalUrl = name === 'read_links' || name === 'read_image_sources';
+	const optionalUrl = name === 'read_links' || name === 'read_image_sources' || name === 'read_file_sources';
 	if (['read_page_controls', 'read_url_or_tab_context', 'open_new_tab', 'pointer_use', 'apply_browser_changes'].includes(name) || (optionalUrl && args?.url != null)) {
 		const url = typeof args?.url === 'string' ? args.url.trim() : '';
 		if (!url) throw new Error('Parameter "url" is required.');

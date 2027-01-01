@@ -139,6 +139,7 @@ Write replaces the whole field. Select takes exact option values. Repeat Attach 
 | `read-active-screen` | Captures the visible area of the active tab as a PNG. |
 | `read-links` | Lists link destinations in page order. |
 | `read-image-sources` | Lists unique image URLs. |
+| `read-file-sources` | Lists likely download links, embedded files and media URLs using page markup. Returns unique URLs without checking filename extensions or starting downloads. |
 | `open-new-tab` | Opens and activates a web page, then returns its tab ID and final URL. |
 | `scroll-page` | Scrolls the active tab by a percentage of its visible height. Use `50` for half a screen down or `-50` for up. |
 | `pointer-use` | Clicks a numeric reference from a fresh `read-page-controls` call for the exact tab URL. Check the page after each click. |
