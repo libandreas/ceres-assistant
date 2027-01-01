@@ -1,6 +1,8 @@
 # Ceres Browser Use
 
-Ask your AI assistant about the browser you already have open. Find a tab you lost, look up a bookmark, or check which options a form offers before you fill it in.
+**Requires [Ceres Assistant for Chrome](https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf).** Install the extension, enable it in the Chrome profile you want to use and keep Chrome running. The MCP plugin needs the extension to reach your browser.
+
+Ask your AI assistant to find a tab you lost, look up a bookmark or check which options a form offers before you fill it in.
 
 > “I have a dozen travel tabs open. Which ones are hotel booking pages, and what room types can I choose on each one?”
 
@@ -14,9 +16,9 @@ The extension reads links, buttons and form fields directly from the page. For e
 
 ## Get started
 
-1. Install the [browser extension from the Chrome Web Store](https://chromewebstore.google.com/detail/aihinngjfokcpfnlndlpdhgmibohknaf) in the browser profile you use. Keep the browser open.
-2. Install [Node.js](https://nodejs.org/) with npm and [Git](https://git-scm.com/downloads) if you don't already have them.
-3. Choose **one** of the setup options below. MCP is the connection that lets your AI assistant use the browser tools.
+1. Open `chrome://extensions` in Chrome and check that Ceres Assistant is on.
+2. Install [Node.js](https://nodejs.org/) with npm and [Git](https://git-scm.com/downloads) on the same computer.
+3. Follow the instructions for your assistant below. MCP lets your assistant ask the extension for information from Chrome.
 
 ### Antigravity
 
@@ -27,6 +29,37 @@ agy plugin install https://github.com/libandreas/ceres-browser-use
 ```
 
 The plugin sets up the MCP server automatically. Look for `ceres-browser-use_browser-use` in Antigravity's tool list.
+
+### Claude Code
+
+Run this command in your project folder to make the browser tools available in that project.
+
+```sh
+claude mcp add --transport stdio browser-use -- npx -y github:libandreas/ceres-browser-use
+```
+
+Open Claude Code in the same folder and type `/mcp`. Check that `browser-use` is connected. To use it across all projects, add `--scope user` before `--transport` when you register it. See the [Claude Code MCP guide](https://code.claude.com/docs/en/mcp).
+
+### Codex in ChatGPT Desktop
+
+1. Open **Settings → MCP servers → Add server**.
+2. Choose **STDIO** and enter the values below. Add each argument separately and keep them in this order.
+
+   | Field | Value |
+   | --- | --- |
+   | Name | `browser-use` |
+   | Command | `npx` |
+   | First argument | `-y` |
+   | Second argument | `github:libandreas/ceres-browser-use` |
+
+3. Save the server and select **Restart**.
+4. Type `/mcp` in the chat box and look for `browser-use`.
+
+If you prefer the Codex CLI, run this command instead. The desktop app and CLI [share the same MCP settings](https://learn.chatgpt.com/docs/extend/mcp), so you only need to set it up once.
+
+```sh
+codex mcp add browser-use -- npx -y github:libandreas/ceres-browser-use
+```
 
 ### Other AI assistants with MCP support
 
