@@ -164,6 +164,12 @@ const server = http.createServer(async (request, response) => {
 	}
 
 	if (url.pathname === '/mcp') {
+		// Browser pages must not be able to submit commands to the local MCP server.
+		if (origin && origin !== `http://${HOST}:${PORT}`) {
+			response.writeHead(403);
+			response.end();
+			return;
+		}
 		if (request.method === 'POST') {
 			try {
 				const body = await readJsonBody(request);

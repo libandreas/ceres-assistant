@@ -59,6 +59,49 @@ const TOOLS = [
 		}
 	},
 	{
+		name: 'read_image_sources',
+		description: 'List unique image URLs from the active tab or an HTTP or HTTPS URL, including accessible frames. Fetch unopened pages without cookies.',
+		inputSchema: {
+			type: 'object',
+			properties: { url: { type: ['string', 'null'], description: 'Omit or pass null for the active tab.' } },
+			additionalProperties: false
+		}
+	},
+	{
+		name: 'open_new_tab',
+		description: 'Open and activate an HTTP or HTTPS page. Return the tab ID and final URL after loading.',
+		inputSchema: {
+			type: 'object',
+			properties: { url: { type: 'string', description: 'Absolute HTTP or HTTPS URL.' } },
+			required: ['url'],
+			additionalProperties: false
+		}
+	},
+	{
+		name: 'scroll_page',
+		description: 'Scroll the active tab vertically by a percentage of the viewport height. Use 100 for one screen down or -100 for one screen up.',
+		inputSchema: {
+			type: 'object',
+			properties: { percent: { type: 'number', description: 'Nonzero percentage.' } },
+			required: ['percent'],
+			additionalProperties: false
+		}
+	},
+	{
+		name: 'pointer_use',
+		description: 'Click a control immediately. Use only for an authorized action. Call read_page_controls before each click and verify the outcome afterwards.',
+		annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false },
+		inputSchema: {
+			type: 'object',
+			properties: {
+				url: { type: 'string', description: 'Exact top-level URL of the tab you inspected.' },
+				reference: { type: 'integer', minimum: 1, description: 'Numeric reference from read_page_controls.' }
+			},
+			required: ['url', 'reference'],
+			additionalProperties: false
+		}
+	},
+	{
 		name: 'read_page_controls',
 		description: 'Read controls and links in an open browser tab, including offscreen elements and accessible frames. Returns numbered references, link destinations, editable values, exact choices and visible file inputs.',
 		inputSchema: {
@@ -100,16 +143,25 @@ async function callTool(name, args, bridge) {
 		}
 		params.limit = args.limit;
 	}
-	if (name === 'read_page_controls' || name === 'read_url_or_tab_context' || (name === 'read_links' && args?.url != null)) {
+	if (name === 'scroll_page') {
+		if (!Number.isFinite(args?.percent) || args.percent === 0) throw new Error('Provide a nonzero scroll percentage.');
+		params.percent = args.percent;
+	}
+	if (name === 'pointer_use') {
+		if (!Number.isSafeInteger(args?.reference) || args.reference < 1) throw new Error('Provide a positive integer reference from read_page_controls.');
+		params.reference = args.reference;
+	}
+	const optionalUrl = name === 'read_links' || name === 'read_image_sources';
+	if (['read_page_controls', 'read_url_or_tab_context', 'open_new_tab', 'pointer_use'].includes(name) || (optionalUrl && args?.url != null)) {
 		const url = typeof args?.url === 'string' ? args.url.trim() : '';
 		if (!url) throw new Error('Parameter "url" is required.');
 		if (name !== 'read_page_controls' && !['http:', 'https:'].includes(new URL(url).protocol)) {
 			throw new Error('Provide an HTTP or HTTPS URL.');
 		}
-		params.url = url;
+		params.url = name === 'pointer_use' ? new URL(url).href : url;
 	}
 	if (!bridge.isConnected()) return notConnectedResponse(params.url ? `${name} for ${params.url}` : name);
-	const result = await bridge.sendCommand(name, params);
+	const result = await bridge.sendCommand(name, params, name === 'open_new_tab' ? 65000 : undefined);
 	if (name === 'read_active_screen') {
 		const prefix = 'data:image/png;base64,';
 		if (!result?.imageDataUrl?.startsWith(prefix) || result.imageDataUrl.length === prefix.length) {
