@@ -132,7 +132,7 @@ const TOOLS = [
 							reference: { type: 'integer', minimum: 1 },
 							text: { type: 'string', description: 'Write only. Complete plain text. An empty string clears the field.' },
 							values: { type: 'array', items: { type: 'string' }, uniqueItems: true, description: 'Select only. Exact values from the reading.' },
-							path: { type: 'string', minLength: 1, description: 'Attach only. Absolute or relative path within BROWSER_USE_ATTACHMENT_DIR (default: Browser Attachments in the home folder). One file per change. Never pass file data.' }
+							path: { type: 'string', minLength: 1, description: 'Attach only. Absolute local file path. One file per change. Never pass file data.' }
 						},
 						required: ['action', 'reference'],
 						additionalProperties: false
@@ -192,17 +192,10 @@ async function readAttachment(filePath) {
 	if (typeof filePath !== 'string' || !filePath.trim() || filePath.includes('\0') || /^data:/i.test(filePath)) {
 		throw new Error('Provide a local file path for Attach.');
 	}
-	const directory = process.env.BROWSER_USE_ATTACHMENT_DIR || path.join(os.homedir(), 'Browser Attachments');
-	if (!path.isAbsolute(directory)) throw new Error('BROWSER_USE_ATTACHMENT_DIR must be an absolute directory.');
-	const root = await fs.realpath(directory);
-	if (root === path.parse(root).root) throw new Error('Choose a dedicated attachment directory.');
-	const target = path.resolve(directory, filePath);
-	const relative = path.relative(directory, target);
-	if (!relative || path.isAbsolute(relative) || relative === '..' || relative.startsWith('..' + path.sep)) {
-		throw new Error('Attachment must be inside ' + directory);
+	if (!path.isAbsolute(filePath)) {
+		throw new Error('Attach requires an absolute local file path.');
 	}
-	const resolved = await fs.realpath(target);
-	if (resolved !== path.join(root, relative)) throw new Error('Attachment paths cannot use symbolic links.');
+	const resolved = await fs.realpath(filePath);
 	const original = await fs.lstat(resolved);
 	if (!original.isFile()) throw new Error('Attach requires a regular file.');
 	const handle = await fs.open(resolved, 'r');
@@ -218,9 +211,9 @@ async function readAttachment(filePath) {
 		if (info.size > maxBytes) throw new Error('File exceeds the Chrome message limit after Base64 encoding.');
 		const data = await handle.readFile();
 		if (data.length !== info.size) throw new Error('File size changed during attachment.');
-		const type = attachmentTypes[path.extname(target).toLowerCase()] || 'application/octet-stream';
+		const type = attachmentTypes[path.extname(resolved).toLowerCase()] || 'application/octet-stream';
 		return {
-			name: path.basename(target),
+			name: path.basename(resolved),
 			type,
 			lastModified: Math.trunc(info.mtimeMs),
 			dataUrl: 'data:' + type + ';base64,' + data.toString('base64')
