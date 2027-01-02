@@ -149,9 +149,7 @@ codex mcp add browser-use -- node /path/to/ceres-assistant/launcher.js
 agy plugin install https://github.com/libandreas/ceres-assistant
 ```
 
-For other MCP clients, add `browser-use` to `mcpServers` with command `node` and first argument `/path/to/ceres-assistant/launcher.js` (see [.mcp.json](.mcp.json)). Over HTTP, run `node launcher.js` and connect to `http://127.0.0.1:3219/mcp` (see [mcp.json](mcp.json)).
-
-To verify the connection, open [http://127.0.0.1:3219/health](http://127.0.0.1:3219/health) and confirm `"extensionConnected": true`. If it is `false`, check that Ceres Assistant is enabled at `chrome://extensions` in the active profile and refresh open tabs.
+For other MCP clients, add `browser-use` to `mcpServers` with command `node` and first argument `/path/to/ceres-assistant/launcher.js` (see [.mcp.json](https://github.com/libandreas/ceres-assistant/blob/main/.mcp.json)). Over HTTP, run `node launcher.js` and connect to `http://127.0.0.1:3219/mcp` (see [mcp.json](https://github.com/libandreas/ceres-assistant/blob/main/mcp.json)).
 
 ---
 
