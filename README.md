@@ -119,8 +119,8 @@ Data handling depends on your selected providers and features. Hosted providers 
 Ceres Browser Use connects your MCP client directly to the Ceres Chrome extension, using the Chrome tabs you already have open.
 
 - **Direct MCP-to-extension communication:** Runs inside your existing signed-in Chrome profile, with no separate browser or automation profile.
-- **No CDP and no automation scripts:** You do not need Chrome remote debugging (CDP), Selenium, Playwright, or custom scripts.
-- **Easy and fast:** Read open tabs and page controls, click elements, fill forms, select dropdown options, and attach local files directly in your tabs.
+- **Very fast, with no scripts and no CDP:** Because the MCP server talks directly to the Chrome extension instead of launching or running external scripts (Selenium, Playwright) or Chrome remote debugging (CDP), actions run much faster and with no extra setup.
+- **Works directly in your tabs:** Read open tabs and page controls, click elements, fill forms, select dropdown options, and attach local files right where you are signed in.
 
 > [!IMPORTANT]
 > **Clicks and form changes take effect immediately.** Review the page and files before authorizing them. Some sites upload files as soon as they are selected.
